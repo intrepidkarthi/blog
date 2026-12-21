@@ -1,14 +1,30 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { person, books, PERSON_ID } from "../data/person";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://intrepidkarthi.com/about/#profile",
+      url: "https://intrepidkarthi.com/about/",
+      name: "About Karthikeyan NG",
+      mainEntity: { "@id": PERSON_ID },
+    },
+    person,
+    ...books,
+  ],
+};
 ---
 
-<BaseLayout title="About" active="about" file="~/intrepidkarthi/about.md">
+<BaseLayout title="About Karthikeyan NG" description="Karthikeyan NG (Karthikeyan Natarajan Gnanapalam): engineer, author and speaker from Madurai, based in Bengaluru and Dubai. CTO & CISO at Vision, builder of DailyVox, co-author of Mobile Artificial Intelligence Projects." jsonLd={jsonLd} active="about" file="~/intrepidkarthi/about.md">
   <div class="content prose">
     <div class="pre-title"><span class="arrow">$</span> cat ~/about/full.md</div>
-    <h1><span class="hash">#</span>about</h1>
+    <h1><span class="hash">#</span>about Karthikeyan NG</h1>
 
     <p style="font-size: 16px; line-height: 1.7;">
-      I'm <strong>Karthikeyan Natarajan Gnanapalam</strong> — Karthik for short. I've been building software since 2008 and shipping it on the internet ever since. Born in <em>Madurai</em>, raised on bazaar logic and engineering textbooks, currently splitting time between <em>Bengaluru and Dubai</em>.
+      I'm <strong>Karthikeyan NG</strong> (Karthikeyan Natarajan Gnanapalam) — Karthik for short. I've been building software since 2008 and shipping it on the internet ever since. Born in <em>Madurai</em>, raised on bazaar logic and engineering textbooks, currently splitting time between <em>Bengaluru and Dubai</em>.
     </p>
 
     <p>I optimize for <strong>structural advantage</strong>, <strong>autonomy</strong>, and <strong>compounding technological leverage</strong>. I think in mechanisms, not narratives. The systems that win are usually the boring ones.</p>

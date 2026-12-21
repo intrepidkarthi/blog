@@ -1,4 +1,5 @@
 ---
+import { person, personRef, PERSON_ID } from "../data/person";
 import "../styles/global.css";
 import MatrixRain from "../components/MatrixRain.astro";
 import BootSequence from "../components/BootSequence.astro";
@@ -58,22 +59,8 @@ const defaultJsonLd =
           description,
           datePublished: publishedTime,
           dateModified: modifiedTime ?? publishedTime,
-          author: {
-            "@type": "Person",
-            name: author,
-            url: "https://intrepidkarthi.com",
-            sameAs: [
-              "https://twitter.com/intrepidkarthi",
-              "https://github.com/intrepidkarthi",
-              "https://linkedin.com/in/intrepidkarthi",
-              "https://scholar.google.com/citations?user=WmvsHlMAAAAJ",
-            ],
-          },
-          publisher: {
-            "@type": "Person",
-            name: "Karthikeyan NG",
-            url: "https://intrepidkarthi.com",
-          },
+          author: author === "Karthikeyan NG" ? personRef : { "@type": "Person", name: author },
+          publisher: personRef,
           mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
           image: ogImageAbs,
           keywords: tags.join(", "),
@@ -81,41 +68,24 @@ const defaultJsonLd =
       : active === "home"
         ? {
             "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: "intrepidkarthi",
-            url: "https://intrepidkarthi.com",
-            description,
-            author: {
-              "@type": "Person",
-              name: "Karthikeyan NG",
-              alternateName: "intrepidkarthi",
-              jobTitle: "Engineer · Author · Speaker · Trader",
-              url: "https://intrepidkarthi.com",
-              email: "intrepidkarthi@gmail.com",
-              sameAs: [
-                "https://twitter.com/intrepidkarthi",
-                "https://github.com/intrepidkarthi",
-                "https://linkedin.com/in/intrepidkarthi",
-                "https://scholar.google.com/citations?user=WmvsHlMAAAAJ",
-                "https://feaws.xyz",
-                "https://getdailyvox.com",
-                "https://www.amazon.com/dp/B07JKWLH3G",
-              ],
-              knowsAbout: [
-                "Crypto Infrastructure",
-                "Stablecoin Settlement",
-                "Quantitative Trading",
-                "Perpetual Futures",
-                "Machine Learning",
-                "Mobile AI",
-                "Information Security",
-              ],
-            },
-            potentialAction: {
-              "@type": "SearchAction",
-              target: "https://intrepidkarthi.com/writing?q={search_term_string}",
-              "query-input": "required name=search_term_string",
-            },
+            "@graph": [
+              {
+                "@type": "WebSite",
+                "@id": "https://intrepidkarthi.com/#website",
+                name: "intrepidkarthi",
+                alternateName: "Karthikeyan NG",
+                url: "https://intrepidkarthi.com",
+                description,
+                author: { "@id": PERSON_ID },
+                publisher: { "@id": PERSON_ID },
+                potentialAction: {
+                  "@type": "SearchAction",
+                  target: "https://intrepidkarthi.com/writing?q={search_term_string}",
+                  "query-input": "required name=search_term_string",
+                },
+              },
+              person,
+            ],
           }
         : null;
 
@@ -140,7 +110,7 @@ function stripCtx(o: any) {
 const finalJsonLd = faqJsonLd
   ? {
       "@context": "https://schema.org",
-      "@graph": [...(defaultJsonLd ? [stripCtx(defaultJsonLd)] : []), faqJsonLd],
+      "@graph": [...(defaultJsonLd ? (defaultJsonLd["@graph"] ?? [stripCtx(defaultJsonLd)]) : []), faqJsonLd],
     }
   : defaultJsonLd;
 ---
